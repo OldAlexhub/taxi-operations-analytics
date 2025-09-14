@@ -1,0 +1,16 @@
+preprocess:
+  mongo_uri_env: "MONGO_URL"
+  db: "test"
+  src_collection: "trips"
+  dst_collection: "processed_trips"
+  output_parquet: "data/preprocessed/data.parquet"
+  # flat keys are fine, or nest under models: {}
+  service_le: "models/service_le.pkl"
+  kmeans_coords: "models/kmeans_coords.pkl"
+  shared_le: "models/shared_le.pkl"
+  wheelchair_le: "models/wheelchair_le.pkl"
+  airport_le: "models/airport_le.pkl"
+  payment_method_le: "models/payment_method_le.pkl"
+  vehicle_type_le: "models/vehicle_type_le.pkl"
+  trip_status_le: "models/trip_status_le.pkl"
+  clear_dst_first: false

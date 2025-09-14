@@ -1,0 +1,58 @@
+{
+  "generated_at": "2025-09-12T00:54:39.108483Z",
+  "params": {
+    "n": 250000,
+    "start_date": "2022-01-01",
+    "days": 1095,
+    "seed": 42,
+    "min_distance_mi": 0.5,
+    "max_distance_mi": 60.0,
+    "mean_speed_mph": 18.0,
+    "speed_std": 5.0,
+    "load_unload_min": [
+      2,
+      8
+    ],
+    "pickup_jitter_min": [
+      -10,
+      30
+    ],
+    "no_show_rate": 0.08,
+    "cancel_rate": 0.05,
+    "cancel_split_rider": 0.75,
+    "wheelchair_rate": 0.12,
+    "shared_ride_rate": 0.22,
+    "service_types": [
+      "on_demand",
+      "paratransit",
+      "voucher"
+    ],
+    "service_weights": [
+      0.6,
+      0.3,
+      0.1
+    ],
+    "base_flag": 3.5,
+    "per_mile": 2.75,
+    "per_min": 0.4,
+    "booking_fee": 1.25,
+    "airport_fee": 4.0,
+    "toll_prob": 0.08,
+    "toll_amt_minmax": [
+      1.0,
+      9.0
+    ],
+    "fuel_price_usd_per_gal": 3.6,
+    "mpg_sedan": 26.0,
+    "mpg_van": 18.0,
+    "write_dimensions": true,
+    "geo": {
+      "lat_min": 39.55,
+      "lat_max": 39.95,
+      "lon_min": -105.2,
+      "lon_max": -104.55,
+      "dia_lat": 39.8561,
+      "dia_lon": -104.6737
+    }
+  }
+}

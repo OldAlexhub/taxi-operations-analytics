@@ -1,0 +1,14 @@
+numpy
+pandas
+matplotlib
+seaborn
+pymongo
+python-dotenv
+datetime
+scikit-learn
+joblib
+PyYAML
+dagshub
+dvc
+dvc-s3
+mlflow
