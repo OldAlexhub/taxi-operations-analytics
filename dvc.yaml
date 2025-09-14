@@ -6,6 +6,14 @@ stages:
       - config/params.yaml
     outs:
       - data/preprocessed/data.parquet
+      - models/service_le.pkl
+      - models/kmeans_coords.pkl
+      - models/shared_le.pkl
+      - models/wheelchair_le.pkl
+      - models/airport_le.pkl
+      - models/payment_method_le.pkl
+      - models/vehicle_type_le.pkl
+      - models/trip_status_le.pkl
     params:
       - config/params.yaml:
           - preprocess
@@ -15,6 +23,8 @@ stages:
     deps:
       - src/train.py
       - config/params.yaml
+      # Ensure graph ordering even if DB is the runtime source
+      - data/preprocessed/data.parquet
     outs:
       - models/out_rf.pkl
       - models/trip_status_rf.pkl
@@ -34,6 +44,7 @@ stages:
       - config/params.yaml
       - models/out_rf.pkl
       - models/trip_status_rf.pkl
+      - data/preprocessed/data.parquet
     metrics:
       - reports/validate/summary.json
       - reports/validate/outlier_metrics.json
