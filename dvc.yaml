@@ -7,7 +7,8 @@ stages:
     outs:
       - data/preprocessed/data.parquet
     params:
-      - preprocess
+      - config/params.yaml:
+          - preprocess
 
   train:
     cmd: python src/train.py
@@ -23,7 +24,8 @@ stages:
       - reports/outlier_rf/metrics.json
       - reports/trip_status_rf/metrics.json
     params:
-      - train
+      - config/params.yaml:
+          - train
 
   validate:
     cmd: python src/validate.py
@@ -37,7 +39,8 @@ stages:
       - reports/validate/outlier_metrics.json
       - reports/validate/trip_status_metrics.json
     params:
-      - validate
+      - config/params.yaml:
+          - validate
 
 plots:
   - reports/outlier_rf/feature_importances.csv:
