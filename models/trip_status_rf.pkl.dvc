@@ -1,0 +1,5 @@
+outs:
+- md5: 3dd9c0318867df51741bdd9591a8c57f
+  size: 1629742198
+  hash: md5
+  path: trip_status_rf.pkl
