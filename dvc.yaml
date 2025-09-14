@@ -1,0 +1,48 @@
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+      - src/preprocess.py
+      - config/params.yaml
+    outs:
+      - data/preprocessed/data.parquet
+    params:
+      - preprocess
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - config/params.yaml
+    outs:
+      - models/out_rf.pkl
+      - models/trip_status_rf.pkl
+      - reports/outlier_rf/feature_importances.csv
+      - reports/trip_status_rf/feature_importances.csv
+    metrics:
+      - reports/outlier_rf/metrics.json
+      - reports/trip_status_rf/metrics.json
+    params:
+      - train
+
+  validate:
+    cmd: python src/validate.py
+    deps:
+      - src/validate.py
+      - config/params.yaml
+      - models/out_rf.pkl
+      - models/trip_status_rf.pkl
+    metrics:
+      - reports/validate/summary.json
+      - reports/validate/outlier_metrics.json
+      - reports/validate/trip_status_metrics.json
+    params:
+      - validate
+
+plots:
+  - reports/outlier_rf/feature_importances.csv:
+      x: Feature
+      y: Importance
+  - reports/trip_status_rf/feature_importances.csv:
+      x: Feature
+      y: Importance

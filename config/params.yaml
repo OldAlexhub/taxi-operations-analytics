@@ -14,3 +14,18 @@ preprocess:
   vehicle_type_le: "models/vehicle_type_le.pkl"
   trip_status_le: "models/trip_status_le.pkl"
   clear_dst_first: false
+
+train:
+  mongo_uri_env: "MONGO_URL"
+  db: "test"
+  src_collection: "processed_trips"
+  out_rf: "models/out_rf.pkl"
+  trip_status_rf: "models/trip_status_rf.pkl"
+
+validate:
+  outlier_rf:
+    f1_macro: {min: 0.60}
+    roc_auc: {min: 0.75}
+  trip_status_rf:
+    accuracy: {min: 0.65}
+    f1_macro: {min: 0.60}
