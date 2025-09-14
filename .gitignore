@@ -1,4 +1,4 @@
-# Python cache and compiled files
+# Python
 __pycache__/
 *.pyc
 *.pyo
@@ -11,32 +11,31 @@ venv/
 .env
 *.env
 
+# DVC cache and local configs
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+
+# Data & Models (tracked with DVC, not Git)
+data/
+models/
+generate/output/
+reports/**/model.joblib
+!data/*.dvc
+!models/*.dvc
+!generate/output/*.dvc
+!reports/**/model.joblib.dvc
+
+# Logs, notebooks, and experiments
+logs/
+mlruns/
+.ipynb_checkpoints/
+
 # IDE/editor settings
 .vscode/
 .idea/
 *.swp
 .DS_Store
-
-# Jupyter notebook checkpoints
-.ipynb_checkpoints/
-
-# DVC cache and temp files
-**/.dvc/cache/
-**/.dvc/tmp/
-*.dvc.lock
-.dvc/config.local
-
-# Data & models (DVC tracks actual files via .dvc files)
-data/
-models/
-!data/*.dvc
-!models/*.dvc
-!models/*.pkl
-
-# Logs, reports, and experiments
-logs/
-reports/
-mlruns/   # if using MLflow local tracking
 
 # Build / distribution
 dist/
